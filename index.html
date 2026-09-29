@@ -290,6 +290,64 @@
     }
 
     /* =========================
+       TEACHING
+       ========================= */
+
+    .teaching-groups {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 34px;
+      margin-top: 22px;
+    }
+
+    .teaching-group {
+      min-width: 0;
+    }
+
+    .teaching-group-title {
+      margin: 0 0 18px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid #e6b0d5;
+      color: #2b2b2b;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .teaching-item {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: 16px;
+      padding: 0 0 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .teaching-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .teaching-period {
+      color: #e6b0d5;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .teaching-content h5 {
+      margin: 0 0 6px;
+      color: #2b2b2b;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    .teaching-content p {
+      margin: 0;
+      color: #555;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* =========================
        NEWS CARDS
        ========================= */
 
@@ -610,6 +668,15 @@
 
       .news-grid {
         grid-template-columns: 1fr;
+      }
+
+      .teaching-groups {
+        grid-template-columns: 1fr;
+      }
+
+      .teaching-item {
+        grid-template-columns: 78px minmax(0, 1fr);
+        gap: 12px;
       }
 
       main {
@@ -1020,6 +1087,14 @@
           onclick="showSection('news'); return false;"
         >
           NEWS
+        </a>
+
+
+        <a
+          href="#teaching"
+          onclick="showSection('teaching'); return false;"
+        >
+          TEACHING
         </a>
 
 
@@ -1794,6 +1869,74 @@
             </div>
 
           </article>
+
+        </div>
+
+      </section>
+
+
+      <!-- =========================
+           TEACHING
+           ========================= -->
+
+      <section id="teaching">
+
+        <h3>Teaching</h3>
+
+        <div class="teaching-groups">
+
+          <div class="teaching-group">
+
+            <h4 class="teaching-group-title">Master Degree</h4>
+
+            <article class="teaching-item">
+              <div class="teaching-period">2025 - ongoing</div>
+              <div class="teaching-content">
+                <h5>Scalable AI</h5>
+                <p>M.Sc. in Artificial Intelligence, Department of Engineering “Enzo Ferrari”, UNIMORE</p>
+              </div>
+            </article>
+
+          </div>
+
+
+          <div class="teaching-group">
+
+            <h4 class="teaching-group-title">Company Teaching</h4>
+
+            <article class="teaching-item">
+              <div class="teaching-period">2026</div>
+              <div class="teaching-content">
+                <h5>AI from Zero to Hero: an Artificial Intelligence Training Program for All Staff</h5>
+                <p>Médecins Sans Frontières – MSF &amp; Good AI Lab</p>
+              </div>
+            </article>
+
+            <article class="teaching-item">
+              <div class="teaching-period">2026</div>
+              <div class="teaching-content">
+                <h5>Percorso formativo dedicato all’Artificial Intelligence</h5>
+                <p>PROMETEIA</p>
+              </div>
+            </article>
+
+            <article class="teaching-item">
+              <div class="teaching-period">2025</div>
+              <div class="teaching-content">
+                <h5>AI, Computer Vision &amp; LLMs for Meteorological Data</h5>
+                <p>3B Meteo</p>
+              </div>
+            </article>
+
+            <article class="teaching-item">
+              <div class="teaching-period">2025</div>
+              <div class="teaching-content">
+                <h5>School in AI: Deep Learning, Vision and Language for Industry</h5>
+                <p>School</p>
+              </div>
+            </article>
+
+          </div>
 
         </div>
 
