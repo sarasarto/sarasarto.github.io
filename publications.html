@@ -13,28 +13,32 @@
   .container { display: flex; min-height: 100vh; }
 
   /* LEFT SIDEBAR */
-  .sidebar { width: 320px; background: #ebc7df; color: #fff; display: flex; flex-direction: column; justify-content: space-between; padding: 40px 20px; }
+  .sidebar { width: 320px; background: #e8c5dc; color: #4b3342; display: flex; flex-direction: column; justify-content: space-between; padding: 40px 20px; }
   .sidebar h1 { font-family: "Montserrat", Arial, sans-serif; font-size: 36px; letter-spacing: 2px; text-transform: uppercase; text-align: center; margin: 0 0 10px; }
   .sidebar-role { font-size: 18px; font-weight: 600; letter-spacing: .5px; text-align: center; margin: 0 0 8px; }
   .sidebar-email { display: block; font-size: 16px; text-align: center; margin-bottom: 18px; }
-  .sidebar a { color: #fff; text-decoration: none; }
+  .sidebar a { color: #4b3342; text-decoration: none; }
   .sidebar a:hover { text-decoration: underline; }
   .sidebar .icons { display: flex; gap: 16px; justify-content: center; margin-top: 20px; }
-  .sidebar .icons a { font-size: 30px; text-decoration: none; color: #fff; }
+  .sidebar .icons a { font-size: 30px; text-decoration: none; color: #4b3342; }
 
   /* MAIN */
   main { flex: 1; padding: 40px 60px; max-width: 980px; }
   nav { text-align: left; margin-bottom: 30px; border-bottom: 1px solid #ccc; padding-bottom: 8px; }
-  nav a { margin-right: 24px; color: #e6b0d5; text-decoration: none; letter-spacing: 1px; font-weight: 500; }
+  nav a { margin-right: 24px; color: #a64d85; text-decoration: none; letter-spacing: 1px; font-weight: 500; }
   nav a:hover { text-decoration: underline; }
 
   .nav-dropdown { position: relative; display: inline-block; margin-right: 24px; }
   .nav-dropdown summary {
-    color: #e6b0d5; cursor: pointer; list-style: none; letter-spacing: 1px; font-weight: 500;
+    color: #a64d85; cursor: pointer; list-style: none; letter-spacing: 1px; font-weight: 500;
   }
   .nav-dropdown summary::-webkit-details-marker { display: none; }
   .nav-dropdown summary::after { content: "▾"; margin-left: 6px; font-size: 11px; }
   .nav-dropdown[open] summary::after { content: "▴"; }
+  nav > a[aria-current="page"], .nav-dropdown summary[aria-current="page"] {
+    color: #713055; font-weight: 700; text-decoration: underline;
+    text-decoration-thickness: 2px; text-underline-offset: 7px;
+  }
   .nav-dropdown-menu {
     position: absolute; z-index: 10; top: calc(100% + 10px); left: 0; min-width: 170px;
     padding: 6px; border: 1px solid #e2e2e2; border-radius: 8px; background: #fff;
@@ -54,7 +58,7 @@
   .news-header { display:flex; align-items:baseline; gap:12px; margin: 8px 0 6px; }
   .news-header h2 { margin:0; font-size:22px; }
   .news-more { margin-left:auto; }
-  .news-more a { color:#e6b0d5; font-weight:600; text-decoration:none; }
+  .news-more a { color:#a64d85; font-weight:600; text-decoration:none; }
   .news-more a:hover { text-decoration:underline; }
 
   .news-grid {
@@ -116,7 +120,7 @@
   .pub-title a:hover { text-decoration: underline; color: #333; }
   .pub-title { font-weight: 600; font-size: 17px; color: #222; }
   .pub-meta { color: #555; font-size: 14px; margin-top: 3px; }
-  .pub-meta .venue { color: #e6b0d5; font-weight: 600; }
+  .pub-meta .venue { color: #a64d85; font-weight: 600; }
   .pub-details {
     margin-top: 10px;
     border-top: 1px solid #eee;
@@ -124,7 +128,7 @@
   }
   .pub-details summary {
     width: fit-content;
-    color: #e6b0d5;
+    color: #a64d85;
     cursor: pointer;
     font-size: 14px;
     font-weight: 600;
@@ -134,7 +138,15 @@
   .pub-details summary::-webkit-details-marker { display: none; }
   .pub-details summary::after { content: "＋"; margin-left: 7px; }
   .pub-details[open] summary::after { content: "−"; }
-  .pub-details summary:hover { color: #c987b5; }
+  .pub-details summary:hover { color: #713055; }
+  .pub-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .pub-links a {
+    display: inline-flex; align-items: center; min-height: 28px; padding: 4px 10px;
+    border: 1px solid #d9cbd4; border-radius: 6px; color: #6f6370;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    font-size: 12px; font-weight: 500; text-decoration: none;
+  }
+  .pub-links a:hover { border-color: #a64d85; color: #a64d85; text-decoration: none; }
   .pub-tldr { font-size: 15px; color: #444; margin-top: 9px; line-height: 1.6; }
 
   footer { font-size: 14px; color: #888; margin-top: 40px; }
@@ -164,8 +176,13 @@
 
   .avatar { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; display: block; margin: 14px auto 12px; border: 3px solid rgba(255,255,255,0.85); box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
   .resume { text-align: center; margin-top: 6px; }
-  .resume a { display: inline-block; color: #fff; text-decoration: none; padding: 4px 8px; border-radius: 6px; }
+  .resume a { display: inline-block; color: #4b3342; text-decoration: none; padding: 4px 8px; border-radius: 6px; }
   .resume a:hover { text-decoration: underline; }
+  a:focus-visible, summary:focus-visible {
+    outline: 3px solid #713055;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 </head>
@@ -177,7 +194,7 @@
       <h1>SARA<br>SARTO</h1>
       <p class="sidebar-role">Postdoctoral Researcher</p>
       <a class="sidebar-email" href="mailto:sara.sarto@unimore.it">sara.sarto@unimore.it</a>
-      <img class="avatar" src="images/personal.jpeg" alt="Sara Sarto" />
+      <img class="avatar" src="images/personal.webp" alt="Portrait of Sara Sarto" />
       <div class="resume"><a href="assets/CV_SartoSara (2).pdf" target="_blank" rel="noopener">Resume</a></div>
       <div class="icons">
         <a href="https://www.linkedin.com/in/sara-sarto-4520a4209/" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
@@ -193,7 +210,7 @@
       <a href="index.html">HOME</a>
       <a href="index.html#news">NEWS</a>
       <details class="nav-dropdown">
-        <summary>PUBLICATIONS</summary>
+        <summary aria-current="page">PUBLICATIONS</summary>
         <div class="nav-dropdown-menu">
           <a href="publications.html?category=selected" data-category-link="selected">SELECTED</a>
           <a href="publications.html?category=conferences" data-category-link="conferences">CONFERENCES</a>
@@ -213,9 +230,9 @@
     <!-- PUBLICATIONS LIST -->
     <!-- CVPR 2026 -->
     <div class="pub" data-category="conferences" data-selected="true">
-      <img src="images/reag.png" alt="CVPR 2025" class="pub-img">
+      <img src="images/reag.webp" alt="Overview of the ReAG reasoning-augmented multimodal retrieval pipeline" class="pub-img" loading="lazy" decoding="async">
       <div class="pub-text">
-        <div class="pub-title"><a href="https://aimagelab.github.io/ReAG/">ReAG: Reasoning-Augmented Generation for Knowledge-based Visual Question Answering</a></div>
+        <div class="pub-title"><a href="https://arxiv.org/abs/2511.22715" target="_blank" rel="noopener">ReAG: Reasoning-Augmented Generation for Knowledge-based Visual Question Answering</a></div>
         <div class="pub-meta">A. Compagnoni*, M. Morini*, <b>Sara Sarto*</b>, F. Cocchi, D. Caffagni, M. Cornia, L. Baraldi, R. Cucchiara · <span class="venue">CVPR 2026 (Highlight)</span></div>
         <div class="pub-tldr">A novel Reasoning‑Augmented Multimodal RAG approach that combines coarse‑ and fine‑grained retrieval with a critic model that filters irrel‑
 evant passages, ensuring high‑quality additional context. The model follows a multi‑stage training strategy leveraging reinforcement learning
@@ -224,9 +241,9 @@ to enhance reasoning over retrieved content, while supervised fine‑tuning serv
     </div>
     <!-- CVPR 2025 -->
     <div class="pub" data-category="conferences" data-selected="true">
-      <img src="images/ret.png" alt="CVPR 2025" class="pub-img">
+      <img src="images/ret.webp" alt="Overview of the ReT multimodal document retrieval architecture" class="pub-img" loading="lazy" decoding="async">
       <div class="pub-text">
-        <div class="pub-title"><a href="https://github.com/aimagelab/ReT">Recurrence-Enhanced Vision-and-Language Transformers for Robust Multimodal Document Retrieval</a></div>
+        <div class="pub-title"><a href="https://openaccess.thecvf.com/content/CVPR2025/html/Caffagni_Recurrence-Enhanced_Vision-and-Language_Transformers_for_Robust_Multimodal_Document_Retrieval_CVPR_2025_paper.html" target="_blank" rel="noopener">Recurrence-Enhanced Vision-and-Language Transformers for Robust Multimodal Document Retrieval</a></div>
         <div class="pub-meta">Davide Caffagni*, <b>Sara Sarto*</b>, M. Cornia, L. Baraldi, R. Cucchiara · <span class="venue">CVPR 2025</span></div>
         <div class="pub-tldr">An approach enabling multimodal queries — image + text — to search multimodal document collections through a novel Transformer-based recurrent cell integrating textual and visual features across layers.</div>
       </div>
@@ -234,9 +251,9 @@ to enhance reasoning over retrieved content, while supervised fine‑tuning serv
 
     <!-- ICCV Workshop 2025 -->
     <div class="pub" data-category="conferences" data-selected="true">
-      <img src="images/llvamore.png" alt="ICCV Workshop 2025" class="pub-img">
+      <img src="images/llvamore.webp" alt="Overview of the LLaVA-MORE visual instruction-tuning architecture" class="pub-img" loading="lazy" decoding="async">
       <div class="pub-text">
-        <div class="pub-title"><a href="https://github.com/aimagelab/LLaVA-MORE">LLaVA-MORE: A Comparative Study of LLMs and Visual Backbones for Enhanced Visual Instruction Tuning</a></div>
+        <div class="pub-title"><a href="https://openaccess.thecvf.com/content/ICCV2025W/MMFM/html/Cocchi_LLaVA-MORE_A_Comparative_Study_of_LLMs_and_Visual_Backbones_for_ICCVW_2025_paper.html" target="_blank" rel="noopener">LLaVA-MORE: A Comparative Study of LLMs and Visual Backbones for Enhanced Visual Instruction Tuning</a></div>
         <div class="pub-meta">Federico Cocchi*, Nicholas Moratelli*, Davide Caffagni*, <b>Sara Sarto*</b>, M. Cornia, L. Baraldi, R. Cucchiara · <span class="venue">ICCV Workshop 2025</span></div>
         <div class="pub-tldr">A new family of MLLMs integrating modern language models with diverse visual backbones.</div>
       </div>
@@ -244,9 +261,9 @@ to enhance reasoning over retrieved content, while supervised fine‑tuning serv
 
     <!-- IJCAI 2025 -->
     <div class="pub" data-category="conferences" data-selected="true">
-      <img src="images/ijcai.png" alt="IJCAI 2025" class="pub-img">
+      <img src="images/ijcai.webp" alt="Overview of image-captioning evaluation methods for multimodal LLMs" class="pub-img" loading="lazy" decoding="async">
       <div class="pub-text">
-        <div class="pub-title"><a href="#">Image Captioning Evaluation in the Age of Multimodal LLMs: Challenges and Future Perspectives</a></div>
+        <div class="pub-title"><a href="https://www.ijcai.org/proceedings/2025/1180" target="_blank" rel="noopener">Image Captioning Evaluation in the Age of Multimodal LLMs: Challenges and Future Perspectives</a></div>
         <div class="pub-meta"><b>Sara Sarto</b>, M. Cornia, R. Cucchiara · <span class="venue">IJCAI 2025</span></div>
         <div class="pub-tldr">An overview of image captioning evaluation, discussing metric evolution, limitations, challenges from longer MLLM captions, and metric adaptability.</div>
       </div>
@@ -254,9 +271,9 @@ to enhance reasoning over retrieved content, while supervised fine‑tuning serv
 
     <!-- CVPR Workshop 2024 -->
     <div class="pub" data-category="conferences" data-selected="true">
-      <img src="images/wiki.png" alt="CVPR Workshop 2024" class="pub-img">
+      <img src="images/wiki.webp" alt="Overview of the Wiki-LLaVA hierarchical retrieval pipeline" class="pub-img" loading="lazy" decoding="async">
       <div class="pub-text">
-        <div class="pub-title"><a href="#">Wiki-LLaVA: Hierarchical Retrieval-Augmented Generation for Multimodal LLMs</a></div>
+        <div class="pub-title"><a href="https://openaccess.thecvf.com/content/CVPR2024W/MMFM/papers/Caffagni_Wiki-LLaVA_Hierarchical_Retrieval-Augmented_Generation_for_Multimodal_LLMs_CVPRW_2024_paper.pdf" target="_blank" rel="noopener">Wiki-LLaVA: Hierarchical Retrieval-Augmented Generation for Multimodal LLMs</a></div>
         <div class="pub-meta">D. Caffagni*, F. Cocchi*, N. Moratelli*, <b>Sara Sarto*</b>, M. Cornia, L. Baraldi, R. Cucchiara · <span class="venue">CVPR Workshop 2024</span></div>
         <div class="pub-tldr">Integration of external document knowledge into an MLLM through hierarchical retrieval.</div>
       </div>
@@ -264,7 +281,7 @@ to enhance reasoning over retrieved content, while supervised fine‑tuning serv
 
     <!-- ACL Findings 2024 -->
     <div class="pub" data-category="conferences" data-selected="true">
-      <img src="images/survey.png" alt="ACL 2024" class="pub-img">
+      <img src="images/survey.webp" alt="Taxonomy of multimodal large language model architectures" class="pub-img" loading="lazy" decoding="async">
       <div class="pub-text">
         <div class="pub-title"><a href="https://arxiv.org/pdf/2402.12451" target="_blank" rel="noopener">The Revolution of Multimodal Large Language Models: A Survey</a></div>
         <div class="pub-meta">D. Caffagni*, F. Cocchi*, L. Barsellotti*, N. Moratelli*, <b>Sara Sarto*</b>, L. Baraldi*, M. Cornia, L. Baraldi, R. Cucchiara · <span class="venue">ACL Findings 2024</span></div>
@@ -274,7 +291,7 @@ to enhance reasoning over retrieved content, while supervised fine‑tuning serv
 
     <!-- CBMI 2022 -->
     <div class="pub" data-category="conferences" data-selected="true">
-      <img src="images/cbmi.png" alt="CBMI 2022" class="pub-img">
+      <img src="images/cbmi.webp" alt="Retrieval-augmented Transformer architecture for image captioning" class="pub-img" loading="lazy" decoding="async">
       <div class="pub-text">
         <div class="pub-title"><a href="https://arxiv.org/abs/2207.13162" target="_blank" rel="noopener">Retrieval-Augmented Transformer for Image Captioning</a></div>
         <div class="pub-meta"><b>Sara Sarto*</b>, Marcella Cornia, Lorenzo Baraldi, Rita Cucchiara · <span class="venue">CBMI 2022</span></div>
@@ -283,8 +300,8 @@ to enhance reasoning over retrieved content, while supervised fine‑tuning serv
     </div>
 
     <!-- IEEE TPAMI 2026 -->
-    <div class="pub" data-category="journals">
-      <img src="images/ret2_tpami.png" alt="Overview of the ReT-2 architecture for universal multimodal retrieval" class="pub-img">
+    <div class="pub" data-category="journals" data-selected="true">
+      <img src="images/ret2_tpami.webp" alt="Overview of the ReT-2 architecture for universal multimodal retrieval" class="pub-img" loading="lazy" decoding="async">
       <div class="pub-text">
         <div class="pub-title"><a href="https://arxiv.org/pdf/2509.08897" target="_blank" rel="noopener">Recurrence Meets Transformers for Universal Multimodal Retrieval</a></div>
         <div class="pub-meta">D. Caffagni*, <b>Sara Sarto*</b>, M. Cornia, L. Baraldi, R. Cucchiara · <span class="venue">IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI) 2026</span></div>
@@ -294,7 +311,7 @@ to enhance reasoning over retrieved content, while supervised fine‑tuning serv
 
     <!-- IJCV 2025 -->
     <div class="pub" data-category="journals">
-      <img src="images/pac_s_plus_plus.png" alt="Overview of the PAC-S++ positive-augmented contrastive learning method" class="pub-img">
+      <img src="images/pac_s_plus_plus.webp" alt="Overview of the PAC-S++ positive-augmented contrastive learning method" class="pub-img" loading="lazy" decoding="async">
       <div class="pub-text">
         <div class="pub-title"><a href="https://arxiv.org/pdf/2410.07336" target="_blank" rel="noopener">Positive-Augmented Contrastive Learning for Vision-and-Language Evaluation and Training</a></div>
         <div class="pub-meta"><b>Sara Sarto*</b>, N. Moratelli*, M. Cornia, L. Baraldi, R. Cucchiara · <span class="venue">International journals of Computer Vision (IJCV) 2025</span></div>
@@ -304,7 +321,7 @@ to enhance reasoning over retrieved content, while supervised fine‑tuning serv
 
     <!-- IEEE Intelligent Systems 2024 -->
     <div class="pub" data-category="journals">
-      <img src="images/wf_net.png" alt="WF-Net weight-filtering layers for CNN and Transformer architectures" class="pub-img">
+      <img src="images/wf_net.webp" alt="WF-Net weight-filtering layers for CNN and Transformer architectures" class="pub-img" loading="lazy" decoding="async">
       <div class="pub-text">
         <div class="pub-title"><a href="https://arxiv.org/pdf/2304.02049" target="_blank" rel="noopener">Multi-Class Unlearning for Image Classification via Weight Filtering</a></div>
         <div class="pub-meta">S. Poppi, <b>Sara Sarto</b>, M. Cornia, L. Baraldi, R. Cucchiara · <span class="venue">IEEE Intelligent Systems 2024</span></div>
@@ -314,7 +331,7 @@ to enhance reasoning over retrieved content, while supervised fine‑tuning serv
 
     <!-- ACM TOMM 2024 -->
     <div class="pub" data-category="journals">
-      <img src="images/retrieval_augmented_captioning.png" alt="Retrieval-augmented self-attention and cross-attention captioning architectures" class="pub-img">
+      <img src="images/retrieval_augmented_captioning.webp" alt="Retrieval-augmented self-attention and cross-attention captioning architectures" class="pub-img" loading="lazy" decoding="async">
       <div class="pub-text">
         <div class="pub-title"><a href="https://dl.acm.org/doi/10.1145/3663667" target="_blank" rel="noopener">Towards Retrieval-Augmented Architectures for Image Captioning</a></div>
         <div class="pub-meta"><b>Sara Sarto</b>, M. Cornia, L. Baraldi, A. Nicolosi, R. Cucchiara · <span class="venue">ACM Transactions on Multimedia Computing, Communications and Applications (TOMM) 2024</span></div>
@@ -324,7 +341,7 @@ to enhance reasoning over retrieved content, while supervised fine‑tuning serv
 
     <!-- IEEE Computer 2024 -->
     <div class="pub" data-category="journals">
-      <img src="images/privacy_surveillance.png" alt="Privacy-preserving action recognition and image description pipeline" class="pub-img">
+      <img src="images/privacy_surveillance.webp" alt="Privacy-preserving action recognition and image description pipeline" class="pub-img" loading="lazy" decoding="async">
       <div class="pub-text">
         <div class="pub-title"><a href="https://iris.unimore.it/bitstream/11380/1315826/4/2023_IEEE_Computer_Privacy.pdf" target="_blank" rel="noopener">Video Surveillance and Privacy: A Solvable Paradox?</a></div>
         <div class="pub-meta">R. Cucchiara, L. Baraldi, M. Cornia, <b>Sara Sarto</b> · <span class="venue">IEEE Computer 2024</span></div>
@@ -333,21 +350,67 @@ to enhance reasoning over retrieved content, while supervised fine‑tuning serv
     </div>
 
     <footer>
-      Last updated September 2026.
+      Last updated October 2026.
     </footer>
   </main>
 </div>
 <script>
   document.addEventListener('DOMContentLoaded', () => {
+    const publicationResources = {
+      'ReAG: Reasoning-Augmented Generation for Knowledge-based Visual Question Answering': [
+        { label: 'Code', url: 'https://github.com/aimagelab/ReAG' },
+        { label: 'Website', url: 'https://aimagelab.github.io/ReAG/' }
+      ],
+      'Recurrence-Enhanced Vision-and-Language Transformers for Robust Multimodal Document Retrieval': [
+        { label: 'Code', url: 'https://github.com/aimagelab/ReT' }
+      ],
+      'LLaVA-MORE: A Comparative Study of LLMs and Visual Backbones for Enhanced Visual Instruction Tuning': [
+        { label: 'Code', url: 'https://github.com/aimagelab/LLaVA-MORE' }
+      ],
+      'Image Captioning Evaluation in the Age of Multimodal LLMs: Challenges and Future Perspectives': [
+        { label: 'Resources', url: 'https://github.com/aimagelab/awesome-captioning-evaluation' }
+      ],
+      'Recurrence Meets Transformers for Universal Multimodal Retrieval': [
+        { label: 'Code', url: 'https://github.com/aimagelab/ReT-2' }
+      ],
+      'Positive-Augmented Contrastive Learning for Vision-and-Language Evaluation and Training': [
+        { label: 'Code', url: 'https://github.com/aimagelab/pacscore' }
+      ]
+    };
+
     document.querySelectorAll('.pub-tldr').forEach(description => {
+      const publication = description.closest('.pub');
+      const titleLink = publication.querySelector('.pub-title a');
+      const title = titleLink.textContent.trim();
       const details = document.createElement('details');
       details.className = 'pub-details';
 
       const summary = document.createElement('summary');
-      summary.textContent = 'Paper details';
+      summary.textContent = 'More details';
 
       description.parentNode.insertBefore(details, description);
       details.append(summary, description);
+
+      if (titleLink.href && titleLink.getAttribute('href') !== '#') {
+        titleLink.target = '_blank';
+        titleLink.rel = 'noopener';
+
+        const links = document.createElement('div');
+        links.className = 'pub-links';
+
+        const paperLabel = titleLink.href.includes('arxiv.org') ? 'arXiv' : 'Paper';
+        [{ label: paperLabel, url: titleLink.href }, ...(publicationResources[title] || [])]
+          .forEach(resource => {
+            const link = document.createElement('a');
+            link.href = resource.url;
+            link.target = '_blank';
+            link.rel = 'noopener';
+            link.textContent = resource.label;
+            links.appendChild(link);
+          });
+
+        details.parentNode.insertBefore(links, details);
+      }
     });
 
     const validCategories = ['selected', 'conferences', 'journals'];

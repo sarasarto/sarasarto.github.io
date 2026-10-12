@@ -45,8 +45,8 @@
 
     .sidebar {
       width: 320px;
-      background: #ebc7df;
-      color: #fff;
+      background: #e8c5dc;
+      color: #4b3342;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -61,6 +61,13 @@
     a:hover {
       text-decoration: underline;
       color: #333;
+    }
+
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid #713055;
+      outline-offset: 3px;
+      border-radius: 4px;
     }
 
     .sidebar h1 {
@@ -88,7 +95,7 @@
     }
 
     .sidebar a {
-      color: #fff;
+      color: #4b3342;
       text-decoration: none;
     }
 
@@ -106,7 +113,7 @@
     .sidebar .icons a {
       font-size: 30px;
       text-decoration: none;
-      color: #fff;
+      color: #4b3342;
     }
 
     /* =========================
@@ -122,7 +129,7 @@
 
     nav > a {
       margin-right: 24px;
-      color: #e6b0d5;
+      color: #a64d85;
       text-decoration: none;
       letter-spacing: 1px;
       font-weight: 500;
@@ -130,6 +137,15 @@
 
     nav > a:hover {
       text-decoration: underline;
+    }
+
+    nav > a[aria-current="page"],
+    .nav-dropdown summary[aria-current="page"] {
+      color: #713055;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 7px;
     }
 
     /* =========================
@@ -143,7 +159,7 @@
     }
 
     .nav-dropdown summary {
-      color: #e6b0d5;
+      color: #a64d85;
       cursor: pointer;
       list-style: none;
       letter-spacing: 1px;
@@ -307,7 +323,7 @@
     .teaching-group-title {
       margin: 0 0 18px;
       padding-bottom: 9px;
-      border-bottom: 2px solid #e6b0d5;
+      border-bottom: 2px solid #a64d85;
       color: #2b2b2b;
       font-size: 20px;
       font-weight: 700;
@@ -327,7 +343,7 @@
     }
 
     .teaching-period {
-      color: #e6b0d5;
+      color: #a64d85;
       font-size: 13px;
       font-weight: 700;
       line-height: 1.5;
@@ -482,7 +498,7 @@
 
       border-radius: 50%;
 
-      background: #ebc7df;
+      background: #a64d85;
 
       box-shadow: 0 0 0 4px #f7ecf4;
     }
@@ -608,7 +624,7 @@
 
       border-radius: 50%;
 
-      background: #ebc7df;
+      background: #a64d85;
 
       box-shadow: 0 0 0 4px #f7ecf4;
 
@@ -876,7 +892,7 @@
   border-radius: 50%;
 
   background: #f7ecf4;
-  color: #e6b0d5;
+  color: #a64d85;
 
   font-size: 23px;
 }
@@ -982,7 +998,7 @@
 
         <img
           class="avatar"
-          src="images/personal.jpeg"
+          src="images/personal.webp"
           alt="Sara Sarto"
         > 
         <p class="sidebar-role">
@@ -1050,6 +1066,7 @@
 
         <a
           href="#home"
+          data-section-link="home"
           onclick="showSection('home'); return false;"
         >
           HOME
@@ -1058,6 +1075,7 @@
 
         <a
           href="#news"
+          data-section-link="news"
           onclick="showSection('news'); return false;"
         >
           NEWS
@@ -1084,6 +1102,7 @@
 
         <a
           href="#cv"
+          data-section-link="cv"
           onclick="showSection('cv'); return false;"
         >
           CV
@@ -1092,6 +1111,7 @@
 
         <a
           href="#teaching"
+          data-section-link="teaching"
           onclick="showSection('teaching'); return false;"
         >
           TEACHING
@@ -1100,11 +1120,12 @@
 
         <a
           href="#projects"
+          data-section-link="projects"
           onclick="showSection('projects'); return false;"
         >
           PROJECTS
         </a>
-      <a href="#contact" onclick="showSection('contact'); return false;">CONTACT</a>
+      <a href="#contact" data-section-link="contact" onclick="showSection('contact'); return false;">CONTACT</a>
 
       </nav>
 
@@ -1192,7 +1213,7 @@
           <a
             href="#news"
             onclick="showSection('news'); return false;"
-            style="color:#e6b0d5; font-weight:600;"
+            style="color:#a64d85; font-weight:600;"
           >
             → View All News
           </a>
@@ -1442,7 +1463,9 @@
 
             <img
               class="news-card-image--contain"
-              src="images/prague_colloquium.png"
+              src="images/prague_colloquium.webp"
+              loading="lazy"
+              decoding="async"
               alt="52nd Pattern Recognition and Computer Vision Colloquium in Prague"
             >
 
@@ -1477,7 +1500,9 @@
 
             <img
               class="news-card-image--contain"
-              src="images/neurips_2026.png"
+              src="images/neurips_2026.webp"
+              loading="lazy"
+              decoding="async"
               alt="NeurIPS 2026 Sydney"
             >
 
@@ -1507,7 +1532,9 @@
 
             <img
               class="news-card-image--contain"
-              src="images/tpami.png"
+              src="images/tpami.webp"
+              loading="lazy"
+              decoding="async"
               alt="IEEE Transactions on Pattern Analysis and Machine Intelligence"
             >
 
@@ -1536,7 +1563,9 @@
           >
 
             <img
-              src="images/phd_dissertation.png"
+              src="images/phd_dissertation.webp"
+              loading="lazy"
+              decoding="async"
               alt="PhD graduation ceremony"
             >
 
@@ -1576,7 +1605,9 @@
 
             <img
               class="news-card-image--contain"
-              src="images/max_planck_informatics.png"
+              src="images/max_planck_informatics.webp"
+              loading="lazy"
+              decoding="async"
               alt="Max Planck Institute for Informatics"
             >
 
@@ -1606,7 +1637,9 @@
 
             <img
               class="news-card-image--contain"
-              src="images/amd_ai_research_club.png"
+              src="images/amd_ai_research_club.webp"
+              loading="lazy"
+              decoding="async"
               alt="AMD AI Research Club talk on retrieval augmentation in multimodal large language models"
             >
 
@@ -1636,7 +1669,9 @@
 
             <img
               class="news-card-image--contain"
-              src="images/cvpr_2026_denver.png"
+              src="images/cvpr_2026_denver.webp"
+              loading="lazy"
+              decoding="async"
               alt="CVPR 2026 in Denver, Colorado"
             >
 
@@ -1673,7 +1708,9 @@
           >
 
             <img
-              src="images/unimore_ai_center.png"
+              src="images/unimore_ai_center.webp"
+              loading="lazy"
+              decoding="async"
               alt="UniMORE AI Center"
             >
 
@@ -1709,7 +1746,9 @@
 
             <img
               class="news-card-image--contain"
-              src="images/ircdl.png"
+              src="images/ircdl.webp"
+              loading="lazy"
+              decoding="async"
               alt="IRCDL conference"
             >
 
@@ -1747,7 +1786,9 @@
 
             <img
               class="news-card-image--contain"
-              src="images/cvpr_2025_nashville.png"
+              src="images/cvpr_2025_nashville.webp"
+              loading="lazy"
+              decoding="async"
               alt="CVPR 2025 in Nashville"
             >
 
@@ -1784,7 +1825,9 @@
           >
 
             <img
-              src="images/eurohpc.png"
+              src="images/eurohpc.webp"
+              loading="lazy"
+              decoding="async"
               alt="High-performance computing infrastructure"
             >
 
@@ -1813,8 +1856,10 @@
                 with an allocation of almost 1M GPU hours.
 
                 <a
-                  href="#"
+                  href="https://ingmo.unimore.it/it/tutte-le-notizie/il-laboratorio-aimagelab-di-unimore-ha-vinto-la-call-eurohpc-extreme-scale"
                   class="news-link"
+                  target="_blank"
+                  rel="noopener"
                 >
                   Read the news on the UNIMORE website
                 </a>
@@ -1833,7 +1878,9 @@
 
             <img
               class="news-card-image--contain"
-              src="images/llava_more.png"
+              src="images/llava_more.webp"
+              loading="lazy"
+              decoding="async"
               alt="LLaVA-MORE mascot"
             >
 
@@ -1962,8 +2009,10 @@
           <article class="news-card">
 
             <img
-              src="images/elliot-logo-800.png"
-              alt="ELLIOT cover"
+              src="images/elliot-logo-800.webp"
+              alt="ELLIOT European research project logo"
+              loading="lazy"
+              decoding="async"
             >
 
             <div class="news-content">
@@ -1989,8 +2038,10 @@
           <article class="news-card">
 
             <img
-              src="images/fair_project.png"
-              alt="FAIR project"
+              src="images/fair_project.webp"
+              alt="FAIR research project logo"
+              loading="lazy"
+              decoding="async"
             >
 
             <div class="news-content">
@@ -2081,8 +2132,10 @@
       <div class="contact-image-wrapper">
 
         <img
-          src="images/aicenter.jpg"
-          alt="UniMORE AI Center"
+          src="images/aicenter.webp"
+          alt="Exterior of the UniMORE AI Center in Modena"
+          loading="lazy"
+          decoding="async"
           class="contact-image"
         >
 
@@ -2142,6 +2195,16 @@
       if (target) {
         target.classList.add('active');
       }
+
+      document
+        .querySelectorAll('[data-section-link]')
+        .forEach(link => {
+          if (link.dataset.sectionLink === id) {
+            link.setAttribute('aria-current', 'page');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
 
 
       window.scrollTo({
