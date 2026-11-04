@@ -1,0 +1,6 @@
+.DS_Store
+.codex-pptx-build/
+.codex-finalizer/
+output/
+outputs/
+tmp/
