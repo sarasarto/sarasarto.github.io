@@ -244,6 +244,15 @@
 
     
     <!-- PUBLICATIONS LIST -->
+    <!-- ICLR 2027 -->
+    <div class="pub" data-category="conferences" data-selected="true">
+      <img src="images/cross_model_safety.webp" alt="Cross-model safety steering: a safety direction learned in an LLM is transferred to image and video generators" class="pub-img" loading="lazy" decoding="async">
+      <div class="pub-text">
+        <div class="pub-title"><a href="https://arxiv.org/abs/2606.05290" target="_blank" rel="noopener">Do Models Share Safety Representations? Cross-Model Steering for Safe Visual Generation</a></div>
+        <div class="pub-meta">T. Poppi, S. Cappelletti, <b>Sara Sarto</b>, F. Schiffers, G. Kessler, M. Cornia, L. Baraldi, R. Cucchiara · <span class="venue">ICLR 2027</span></div>
+        <div class="pub-tldr">A framework for cross-model safety steering: a safety direction learned in a source LLM is transported to a different visual generator through a lightweight alignment fitted on benign data only, and applied at inference time to make text-to-image and text-to-video generation safer.</div>
+      </div>
+    </div>
     <!-- CVPR 2026 -->
     <div class="pub" data-category="conferences" data-selected="true">
       <img src="images/reag.webp" alt="Overview of the ReAG reasoning-augmented multimodal retrieval pipeline" class="pub-img" loading="lazy" decoding="async">
@@ -372,6 +381,10 @@ to enhance reasoning over retrieved content, while supervised fine‑tuning serv
 <script>
   document.addEventListener('DOMContentLoaded', () => {
     const publicationResources = {
+      'Do Models Share Safety Representations? Cross-Model Steering for Safe Visual Generation': [
+        { label: 'Code', url: 'https://github.com/aimagelab/cross-model-safety-representations' },
+        { label: 'Website', url: 'https://aimagelab.github.io/cross-model-safety-representations/' }
+      ],
       'ReAG: Reasoning-Augmented Generation for Knowledge-based Visual Question Answering': [
         { label: 'Code', url: 'https://github.com/aimagelab/ReAG' },
         { label: 'Website', url: 'https://aimagelab.github.io/ReAG/' }
